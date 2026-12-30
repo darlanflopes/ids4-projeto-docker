@@ -22,10 +22,17 @@ Pré-requisitos:
 ---
 
 1. Clonar o repositório
-```bash
+```Bash
 git clone https://github.com/emersonsousa0/pet-ids.git
+```
+Em seguida acesse a pasta do projeto via Git Bash
+```Bash
 cd pet-ids
-
+```
+Exemplo:
+```Bash
+cd Documents/pet-ids
+```
 2. Subir o sistema
 
 Com make (Linux, macOS, WSL2 ou Git Bash com make):
@@ -34,14 +41,14 @@ make up
 ```
 
 Sem make (Windows PowerShell ou Git Bash):
-````Bash
+```Bash
 git config core.hooksPath .githooks
 docker compose up -d --wait
 ```
 Nota (Git Bash no Windows): prefixe comandos com MSYS_NO_PATHCONV=1 ao passar caminhos POSIX de contêiner (ex.: PCAP_PATH=/captures/arquivo.pcap).
 
 3. Verificar se está tudo saudável
-```bash
+```Bash
 docker compose ps
 docker compose exec redis redis-cli ping
 ```
@@ -56,7 +63,6 @@ Para conferir, `docker compose ps` deve mostrar (Redis, Postgres, ids-sensor, gr
 | Parar e apagar volumes/dados locais | `make reset` | `docker compose down -v` |
 | Acompanhar logs | `make logs` | `docker compose logs -f` |
 | Rodar lint (Ruff) | `make lint` | `docker compose run --rm -T tools check .` |
-
 
 Os valores padrão (usuário, senha e portas) ficam no `docker-compose.yml`. Para alterá-los, copie `.env.example` para `.env`.
 
